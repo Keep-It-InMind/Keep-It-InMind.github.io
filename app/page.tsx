@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
+import Link from "next/link";
+
 const datasetUrl = "https://github.com/imlrz/InMind";
 
 const diagnostics = [
@@ -58,6 +60,7 @@ export default function Home() {
           <a href="#blind-spot">Blind spot</a>
           <a href="#benchmark">Benchmark</a>
           <a href="#findings">Findings</a>
+          <Link href="/leaderboard/">Leaderboard</Link>
           <a href="#resources">Resources</a>
         </nav>
         <a className="nav-cta" href={datasetUrl} target="_blank" rel="noreferrer">
@@ -84,6 +87,9 @@ export default function Home() {
               <a className="button button-secondary" href="#benchmark">
                 See how it works <span aria-hidden="true">↓</span>
               </a>
+              <Link className="button button-secondary" href="/leaderboard/">
+                View leaderboard <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <p className="release-note"><span /> 125 tasks · 10 life domains · English evaluation set</p>
           </div>
@@ -325,6 +331,7 @@ export default function Home() {
           <div><strong>Keep It InMind</strong><span>Benchmarking memory that matters.</span></div>
         </div>
         <div className="footer-links">
+          <Link href="/leaderboard/">Leaderboard</Link>
           <a href={datasetUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href={`${datasetUrl}/tree/main/benchmark`} target="_blank" rel="noreferrer">Benchmark ↗</a>
           <a href="#top">Back to top ↑</a>

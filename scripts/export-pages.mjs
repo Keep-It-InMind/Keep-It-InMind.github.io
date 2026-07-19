@@ -16,10 +16,10 @@ let serverLog = "";
 server.stdout.on("data", (chunk) => { serverLog += chunk.toString(); });
 server.stderr.on("data", (chunk) => { serverLog += chunk.toString(); });
 
-async function waitForPage() {
+async function waitForPage(pathname) {
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
-      const response = await fetch(origin);
+      const response = await fetch(`${origin}${pathname}`);
       if (response.ok) return response.text();
     } catch {
       // The production server is still starting.
@@ -38,23 +38,32 @@ async function stopServer() {
 }
 
 try {
-  const rendered = await waitForPage();
-  const documentEnd = rendered.indexOf("</html>");
-  if (documentEnd === -1) throw new Error("Rendered page is missing </html>.");
-
-  const staticHtml = rendered
-    .slice(0, documentEnd + "</html>".length)
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi, "");
-
   await rm(outputDirectory, { recursive: true, force: true });
   await cp("dist/client", outputDirectory, { recursive: true });
   await mkdir(outputDirectory, { recursive: true });
-  await writeFile(`${outputDirectory}/index.html`, staticHtml);
-  await writeFile(`${outputDirectory}/.nojekyll`, "");
 
-  if (staticHtml.includes("<script")) throw new Error("Static export still contains scripts.");
-  if (!staticHtml.includes("Keep It InMind")) throw new Error("Static export is missing the paper title.");
+  const pages = [
+    { pathname: "/", output: `${outputDirectory}/index.html`, marker: "Keep It InMind" },
+    { pathname: "/leaderboard/", output: `${outputDirectory}/leaderboard/index.html`, marker: "Retrieval leaderboard" },
+  ];
+
+  for (const page of pages) {
+    const rendered = await waitForPage(page.pathname);
+    const documentEnd = rendered.indexOf("</html>");
+    if (documentEnd === -1) throw new Error(`${page.pathname} is missing </html>.`);
+
+    const staticHtml = rendered
+      .slice(0, documentEnd + "</html>".length)
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+      .replace(/<link\b[^>]*rel=["']modulepreload["'][^>]*>/gi, "");
+
+    if (staticHtml.includes("<script")) throw new Error(`${page.pathname} still contains scripts.`);
+    if (!staticHtml.includes(page.marker)) throw new Error(`${page.pathname} is missing ${page.marker}.`);
+    if (page.pathname === "/leaderboard/") await mkdir(`${outputDirectory}/leaderboard`, { recursive: true });
+    await writeFile(page.output, staticHtml);
+  }
+
+  await writeFile(`${outputDirectory}/.nojekyll`, "");
   console.log(`Static GitHub Pages export written to ${outputDirectory}/`);
 } finally {
   await stopServer();
