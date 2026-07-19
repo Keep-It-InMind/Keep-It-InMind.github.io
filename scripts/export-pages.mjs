@@ -1,5 +1,6 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 
 const port = "4173";
 const origin = `http://127.0.0.1:${port}`;
@@ -8,6 +9,7 @@ const outputDirectory = "pages-dist";
 const server = spawn("npm", ["run", "start"], {
   env: { ...process.env, PORT: port },
   stdio: ["ignore", "pipe", "pipe"],
+  detached: process.platform !== "win32",
 });
 
 let serverLog = "";
@@ -25,6 +27,14 @@ async function waitForPage() {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   throw new Error(`Production server did not become ready.\n${serverLog}`);
+}
+
+async function stopServer() {
+  if (server.exitCode !== null || server.pid === undefined) return;
+  const exited = once(server, "exit");
+  if (process.platform === "win32") server.kill("SIGTERM");
+  else process.kill(-server.pid, "SIGTERM");
+  await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 2000))]);
 }
 
 try {
@@ -47,5 +57,5 @@ try {
   if (!staticHtml.includes("Keep It InMind")) throw new Error("Static export is missing the paper title.");
   console.log(`Static GitHub Pages export written to ${outputDirectory}/`);
 } finally {
-  server.kill("SIGTERM");
+  await stopServer();
 }
