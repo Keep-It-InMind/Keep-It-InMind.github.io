@@ -227,17 +227,17 @@ export default function Home() {
               <h2>Similarity offers<br />no reliable signal.</h2>
             </div>
             <p>
-              Under an independently selected embedding model, InMind&apos;s target memories overlap with the
-              background pool. The decisive memory is not consistently closer to the query than irrelevant history.
+              Under all-MiniLM-L6-v2, InMind&apos;s target memories overlap with the background pool. The decisive
+              memory is not consistently closer to the query than irrelevant history.
             </p>
           </div>
           <figure className="paper-figure similarity-figure">
             <img
               src="/figures/similarity-comparison.png"
-              alt="Target and background query-memory similarity distributions for LoCoMo, LoCoMo-Plus, LME-s, and InMind."
+              alt="all-MiniLM-L6-v2 target and background query-memory similarity distributions for LoCoMo, LoCoMo-Plus, LME-s, and InMind."
             />
             <figcaption>
-              Query–memory similarity under BGE-small-en-v1.5. Orange denotes target memories; blue denotes background.
+              Query–memory cosine similarity under all-MiniLM-L6-v2. Orange denotes target memories; blue denotes background.
             </figcaption>
           </figure>
         </section>

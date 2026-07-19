@@ -31,6 +31,8 @@ test("server-renders the InMind paper website", async () => {
   assert.match(html, /figures\/implicit-association-example\.png/);
   assert.match(html, /figures\/benchmark-taxonomy\.png/);
   assert.match(html, /figures\/similarity-comparison\.png/);
+  assert.match(html, /all-MiniLM-L6-v2/);
+  assert.doesNotMatch(html, /BGE-small-en-v1\.5/);
   assert.match(html, /https:\/\/github\.com\/imlrz\/InMind/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview|Building your site/);
 });
