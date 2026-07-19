@@ -194,16 +194,16 @@ export default function Home() {
             </div>
 
             <div className="results-layout">
-              <div className="result-bars" role="img" aria-label="Indirect application: backbone 84 percent, always-in-state 68.8 percent, best retrieval 16 percent">
+              <div className="result-bars" role="img" aria-label="Results comparison: backbone control 84 percent, direct recall on the naive query 100 percent, best indirect query-time retrieval 16 percent">
                 <div className="result-row">
                   <div className="result-label"><strong>Backbone control</strong><span>target memory visible</span></div>
                   <div className="bar-track"><span className="bar bar-blue" style={{ width: "84%" }} /></div>
                   <strong className="result-value">84.0%</strong>
                 </div>
                 <div className="result-row">
-                  <div className="result-label"><strong>Always-in-state probe</strong><span>profile visible before query</span></div>
-                  <div className="bar-track"><span className="bar bar-green" style={{ width: "68.8%" }} /></div>
-                  <strong className="result-value">68.8%</strong>
+                  <div className="result-label"><strong>Direct recall (naive query)</strong><span>fact explicitly requested</span></div>
+                  <div className="bar-track"><span className="bar bar-green" style={{ width: "100%" }} /></div>
+                  <strong className="result-value">100.0%</strong>
                 </div>
                 <div className="result-row">
                   <div className="result-label"><strong>Best query-time retrieval</strong><span>across all configurations</span></div>

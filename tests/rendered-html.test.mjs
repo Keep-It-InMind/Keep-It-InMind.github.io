@@ -24,8 +24,10 @@ test("server-renders the InMind paper website", async () => {
   assert.match(html, /implicit-association blind spot/i);
   assert.match(html, /125 tasks/);
   assert.match(html, /84\.0%/);
-  assert.match(html, /68\.8%/);
+  assert.match(html, /Direct recall \(naive query\)/);
+  assert.match(html, /100\.0%/);
   assert.match(html, /16\.0%/);
+  assert.doesNotMatch(html, /Always-in-state probe|68\.8%/);
   assert.match(html, /figures\/implicit-association-example\.png/);
   assert.match(html, /figures\/benchmark-taxonomy\.png/);
   assert.match(html, /figures\/similarity-comparison\.png/);
