@@ -44,7 +44,7 @@ try {
 
   const pages = [
     { pathname: "/", output: `${outputDirectory}/index.html`, marker: "Keep It InMind" },
-    { pathname: "/leaderboard/", output: `${outputDirectory}/leaderboard/index.html`, marker: "Retrieval leaderboard" },
+    { pathname: "/leaderboard/", output: `${outputDirectory}/leaderboard/index.html`, marker: "Shared answer backbone" },
   ];
 
   for (const page of pages) {

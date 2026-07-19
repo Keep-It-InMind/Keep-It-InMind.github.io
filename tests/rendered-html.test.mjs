@@ -44,7 +44,8 @@ test("server-renders the paper leaderboard without the persistent-state diagnost
 
   const html = await response.text();
   const normalizedHtml = html.replaceAll("<!-- -->", "");
-  assert.match(normalizedHtml, /Retrieval leaderboard/);
+  assert.match(normalizedHtml, /<h2>Leaderboard<\/h2>/);
+  assert.doesNotMatch(normalizedHtml, /Retrieval leaderboard|Systems follow the requested/i);
   assert.match(normalizedHtml, /Shared answer backbone/);
   assert.match(normalizedHtml, /GPT-5-mini/);
   assert.match(normalizedHtml, /Naive RAG[\s\S]{0,80}\(text-embedding-3-large\)/);
@@ -52,6 +53,14 @@ test("server-renders the paper leaderboard without the persistent-state diagnost
   assert.match(normalizedHtml, /A-RAG[\s\S]{0,80}\(MiniLM\)/);
   assert.match(normalizedHtml, /16\.0%/);
   assert.match(normalizedHtml, /84\.0%/);
+  assert.match(normalizedHtml, /NeurIPS 2025/);
+  assert.match(normalizedHtml, /ICML 2025/);
+  assert.match(normalizedHtml, /ECAI 2025/);
+  assert.match(normalizedHtml, /EMNLP 2025/);
+  assert.match(normalizedHtml, /Venue unconfirmed/);
+  assert.match(normalizedHtml, /Team verified/);
+  assert.match(normalizedHtml, /Unverified scores are reported, not guaranteed/);
+  assert.match(normalizedHtml, /mailto:imlrz@mail\.ustc\.edu\.cn/);
   assert.doesNotMatch(normalizedHtml, /Always-in-state/i);
 });
 

@@ -19,6 +19,66 @@ type LeaderboardRow = {
   family: "control" | "memory";
 };
 
+type SystemEvidence = {
+  paperUrl: string;
+  codeUrl: string;
+  acceptedVenue: string | null;
+  acceptedUrl: string | null;
+  verified: boolean;
+};
+
+const evidence: Record<string, SystemEvidence> = {
+  "Naive RAG": {
+    paperUrl: "https://papers.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+    codeUrl: "https://github.com/huggingface/transformers-research-projects/tree/main/rag",
+    acceptedVenue: "NeurIPS 2020",
+    acceptedUrl: "https://papers.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
+    verified: true,
+  },
+  "A-RAG": {
+    paperUrl: "https://arxiv.org/abs/2602.03442",
+    codeUrl: "https://github.com/Ayanami0730/arag",
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+  },
+  xMemory: {
+    paperUrl: "https://arxiv.org/abs/2602.02007",
+    codeUrl: "https://github.com/HU-xiaobai/xMemory",
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+  },
+  Mem0: {
+    paperUrl: "https://arxiv.org/abs/2504.19413",
+    codeUrl: "https://github.com/mem0ai/mem0",
+    acceptedVenue: "ECAI 2025",
+    acceptedUrl: "https://ecai2025.org/accepted-papers/",
+    verified: true,
+  },
+  "A-Mem": {
+    paperUrl: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
+    codeUrl: "https://github.com/WujiangXu/A-mem",
+    acceptedVenue: "NeurIPS 2025",
+    acceptedUrl: "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
+    verified: true,
+  },
+  "HippoRAG 2": {
+    paperUrl: "https://proceedings.mlr.press/v267/gutierrez25a.html",
+    codeUrl: "https://github.com/OSU-NLP-Group/HippoRAG",
+    acceptedVenue: "ICML 2025",
+    acceptedUrl: "https://proceedings.mlr.press/v267/gutierrez25a.html",
+    verified: true,
+  },
+  MemoryOS: {
+    paperUrl: "https://aclanthology.org/2025.emnlp-main.1318/",
+    codeUrl: "https://github.com/BAI-LAB/MemoryOS",
+    acceptedVenue: "EMNLP 2025",
+    acceptedUrl: "https://aclanthology.org/2025.emnlp-main.1318/",
+    verified: true,
+  },
+};
+
 const rows: LeaderboardRow[] = [
   { rank: 1, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
   { rank: 2, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
@@ -38,6 +98,32 @@ const rows: LeaderboardRow[] = [
 ];
 
 const formatScore = (value: number) => `${value.toFixed(1)}%`;
+
+function EvidenceBadges({ system }: { system: string }) {
+  const item = evidence[system];
+  return (
+    <div className="evidence-badges" aria-label={`${system} publication and verification status`}>
+      <a className="evidence-badge evidence-yes" href={item.paperUrl} target="_blank" rel="noreferrer">
+        <span aria-hidden="true">✓</span> Paper
+      </a>
+      <a className="evidence-badge evidence-yes" href={item.codeUrl} target="_blank" rel="noreferrer">
+        <span aria-hidden="true">✓</span> Code
+      </a>
+      {item.acceptedVenue && item.acceptedUrl ? (
+        <a className="evidence-badge evidence-yes" href={item.acceptedUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">✓</span> {item.acceptedVenue}
+        </a>
+      ) : (
+        <span className="evidence-badge evidence-no" title="No accepted venue could be publicly confirmed">
+          <span aria-hidden="true">×</span> Venue unconfirmed
+        </span>
+      )}
+      <span className={`evidence-badge ${item.verified ? "evidence-verified" : "evidence-no"}`}>
+        <span aria-hidden="true">{item.verified ? "✓" : "×"}</span> Team verified
+      </span>
+    </div>
+  );
+}
 
 export default function Leaderboard() {
   return (
@@ -101,11 +187,11 @@ export default function Leaderboard() {
         <div className="leaderboard-heading">
           <div>
             <p className="kicker">Query-time configurations</p>
-            <h2>Retrieval leaderboard</h2>
+            <h2>Leaderboard</h2>
           </div>
           <p>
-            Systems follow the requested <strong>memory system (embedding)</strong> naming convention.
-            Higher is better for every metric; tied Application scores share a rank.
+            Results are ordered by end-to-end <strong>Application</strong>. Higher is better for every metric,
+            tied scores share a rank, and evidence badges link to the public paper and code where available.
           </p>
         </div>
 
@@ -127,6 +213,7 @@ export default function Leaderboard() {
                   <th scope="row">
                     <span className="system-name">{row.system} <em>({row.embedding})</em></span>
                     <small>{row.family === "memory" ? "Memory system" : "Retrieval control"}</small>
+                    <EvidenceBadges system={row.system} />
                   </th>
                   <td>{formatScore(row.naive)}</td>
                   <td>{formatScore(row.recall)}</td>
@@ -162,6 +249,24 @@ export default function Leaderboard() {
           MiniLM denotes all-MiniLM-L6-v2 (384 dimensions); text-embedding-3-large uses 3,072 dimensions.
           BM25 is lexical retrieval. Scores are percentages on the same 125-task evaluation set.
         </p>
+
+        <div className="leaderboard-notices">
+          <article className="verification-notice">
+            <span className="notice-label">Verification policy</span>
+            <h3>Unverified scores are reported, not guaranteed.</h3>
+            <p>
+              For entries without an InMind team verification badge, we cannot independently confirm the
+              authenticity of the results. Those scores come from the submitting author team&apos;s report and
+              are provided for reference only.
+            </p>
+          </article>
+          <article className="submission-notice">
+            <span className="notice-label">Submit a result</span>
+            <h3>Need a spot on the leaderboard?</h3>
+            <p>Contact the InMind team with your system, configuration, and reproducible result package.</p>
+            <a href="mailto:imlrz@mail.ustc.edu.cn">imlrz@mail.ustc.edu.cn <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
       </section>
 
       <footer>
