@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const datasetUrl = "https://github.com/imlrz/InMind";
+const paperUrl = "https://arxiv.org/abs/2607.24368";
 
 export const metadata: Metadata = {
   title: "Leaderboard — Keep It InMind",
@@ -139,6 +140,7 @@ export default function Leaderboard() {
           <Link href="/#benchmark">Benchmark</Link>
           <Link href="/#findings">Findings</Link>
           <Link href="/leaderboard/" aria-current="page">Leaderboard</Link>
+          <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>
           <Link href="/#resources">Resources</Link>
         </nav>
         <a className="nav-cta" href={datasetUrl} target="_blank" rel="noreferrer">
@@ -276,6 +278,7 @@ export default function Leaderboard() {
         </div>
         <div className="footer-links">
           <Link href="/">Paper site</Link>
+          <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>
           <a href={datasetUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href="#leaderboard-table">Back to top ↑</a>
         </div>

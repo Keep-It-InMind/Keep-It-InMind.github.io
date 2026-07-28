@@ -338,6 +338,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .citation-card .kicker { margin-bottom: 15px; }
 .citation-card h3 { max-width: 670px; margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.25; }
 .citation-card > p { margin: 0; color: #765648; font-size: 14px; line-height: 1.65; }
+.citation-card > p a { color: var(--blue); font-weight: 800; }
+.citation-card > p a:hover { color: var(--orange); }
 
 .leaderboard-page { min-height: 100vh; }
 .leaderboard-hero {

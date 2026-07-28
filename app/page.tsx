@@ -3,6 +3,8 @@
 import Link from "next/link";
 
 const datasetUrl = "https://github.com/imlrz/InMind";
+const paperUrl = "https://arxiv.org/abs/2607.24368";
+const paperPdfUrl = "https://arxiv.org/pdf/2607.24368";
 
 const diagnostics = [
   {
@@ -61,6 +63,7 @@ export default function Home() {
           <a href="#benchmark">Benchmark</a>
           <a href="#findings">Findings</a>
           <Link href="/leaderboard/">Leaderboard</Link>
+          <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>
           <a href="#resources">Resources</a>
         </nav>
         <a className="nav-cta" href={datasetUrl} target="_blank" rel="noreferrer">
@@ -81,11 +84,11 @@ export default function Home() {
               but query-time retrieval never surfaces it.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href={datasetUrl} target="_blank" rel="noreferrer">
-                Explore the dataset <span aria-hidden="true">↗</span>
+              <a className="button button-primary" href={paperPdfUrl} target="_blank" rel="noreferrer">
+                Read the paper <span aria-hidden="true">↗</span>
               </a>
-              <a className="button button-secondary" href="#benchmark">
-                See how it works <span aria-hidden="true">↓</span>
+              <a className="button button-secondary" href={datasetUrl} target="_blank" rel="noreferrer">
+                Explore the dataset <span aria-hidden="true">↗</span>
               </a>
               <Link className="button button-secondary" href="/leaderboard/">
                 View leaderboard <span aria-hidden="true">→</span>
@@ -318,8 +321,8 @@ export default function Home() {
               <h3>Keep It InMind: Benchmarking the Implicit-Association Blind Spot in Agent Memory</h3>
             </div>
             <p>
-              The public paper link and BibTeX will be added with the archival release. Until then, please cite the
-              repository when using the benchmark.
+              The full paper is now available on arXiv. Read the methods, experiments, limitations, and appendices in
+              the <a href={paperPdfUrl} target="_blank" rel="noreferrer">paper PDF ↗</a>
             </p>
           </div>
         </section>
@@ -332,6 +335,7 @@ export default function Home() {
         </div>
         <div className="footer-links">
           <Link href="/leaderboard/">Leaderboard</Link>
+          <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>
           <a href={datasetUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
           <a href={`${datasetUrl}/tree/main/benchmark`} target="_blank" rel="noreferrer">Benchmark ↗</a>
           <a href="#top">Back to top ↑</a>

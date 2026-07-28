@@ -35,6 +35,8 @@ test("server-renders the InMind paper website", async () => {
   assert.match(html, /BGE-small-en-v1\.5/);
   assert.doesNotMatch(html, /all-MiniLM-L6-v2/);
   assert.match(html, /https:\/\/github\.com\/imlrz\/InMind/);
+  assert.match(html, /https:\/\/arxiv\.org\/pdf\/2607\.24368/);
+  assert.match(html, /Read the paper/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview|Building your site/);
 });
 
@@ -61,6 +63,7 @@ test("server-renders the paper leaderboard without the persistent-state diagnost
   assert.match(normalizedHtml, /Team verified/);
   assert.match(normalizedHtml, /Unverified scores are reported, not guaranteed/);
   assert.match(normalizedHtml, /mailto:imlrz@mail\.ustc\.edu\.cn/);
+  assert.match(normalizedHtml, /https:\/\/arxiv\.org\/abs\/2607\.24368/);
   assert.doesNotMatch(normalizedHtml, /Always-in-state/i);
 });
 
