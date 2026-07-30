@@ -36,6 +36,12 @@ test("server-renders the InMind paper website", async () => {
   assert.doesNotMatch(html, /all-MiniLM-L6-v2/);
   assert.match(html, /https:\/\/github\.com\/imlrz\/InMind/);
   assert.match(html, /https:\/\/arxiv\.org\/pdf\/2607\.24368/);
+  assert.match(html, /Ruizhe Li, Mingxuan Du, Benfeng Xu, and Zhendong Mao/);
+  assert.match(html, /10\.48550\/arXiv\.2607\.24368/);
+  assert.match(html, /li2026keepinmind/);
+  assert.match(html, /Copy citation/);
+  assert.match(html, /name="citation_title"/);
+  assert.match(html, /name="citation_doi" content="10\.48550\/arXiv\.2607\.24368"/);
   assert.match(html, /Read the paper/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview|Building your site/);
 });

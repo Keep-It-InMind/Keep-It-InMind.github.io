@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import CitationBlock from "./CitationBlock";
 
 const datasetUrl = "https://github.com/imlrz/InMind";
 const paperUrl = "https://arxiv.org/abs/2607.24368";
@@ -64,7 +65,7 @@ export default function Home() {
           <a href="#findings">Findings</a>
           <Link href="/leaderboard/">Leaderboard</Link>
           <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>
-          <a href="#resources">Resources</a>
+          <a href="#citation">Cite</a>
         </nav>
         <a className="nav-cta" href={datasetUrl} target="_blank" rel="noreferrer">
           Dataset <span aria-hidden="true">↗</span>
@@ -281,7 +282,8 @@ export default function Home() {
             </div>
             <p>
               The current release contains the benchmark definition, canonical English dataset, JSON Schema,
-              source traces where available, and integrity checks. Evaluation code and paper-aligned outputs will follow.
+              fixed long-horizon background, evaluation prompts, injection tooling, source traces where available,
+              and integrity checks.
             </p>
           </div>
 
@@ -315,15 +317,20 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="citation-card">
-            <div>
-              <p className="kicker">Paper</p>
-              <h3>Keep It InMind: Benchmarking the Implicit-Association Blind Spot in Agent Memory</h3>
+          <div className="citation-card" id="citation">
+            <div className="citation-summary">
+              <div>
+                <p className="kicker">Citation</p>
+                <h3>Keep It InMind: Benchmarking the Implicit-Association Blind Spot in Agent Memory</h3>
+                <p className="citation-authors">Ruizhe Li, Mingxuan Du, Benfeng Xu, and Zhendong Mao</p>
+              </div>
+              <div className="citation-meta">
+                <span>arXiv:2607.24368 · 2026</span>
+                <a href={paperPdfUrl} target="_blank" rel="noreferrer">Paper PDF ↗</a>
+                <a href="https://doi.org/10.48550/arXiv.2607.24368" target="_blank" rel="noreferrer">DOI ↗</a>
+              </div>
             </div>
-            <p>
-              The full paper is now available on arXiv. Read the methods, experiments, limitations, and appendices in
-              the <a href={paperPdfUrl} target="_blank" rel="noreferrer">paper PDF ↗</a>
-            </p>
+            <CitationBlock />
           </div>
         </section>
       </div>
