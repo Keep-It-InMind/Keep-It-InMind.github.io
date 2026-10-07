@@ -21,8 +21,8 @@ type LeaderboardRow = {
 };
 
 type SystemEvidence = {
-  paperUrl: string;
-  codeUrl: string;
+  paperUrl: string | null;
+  codeUrl: string | null;
   acceptedVenue: string | null;
   acceptedUrl: string | null;
   verified: boolean;
@@ -78,24 +78,40 @@ const evidence: Record<string, SystemEvidence> = {
     acceptedUrl: "https://aclanthology.org/2025.emnlp-main.1318/",
     verified: true,
   },
+  "pd-memory/agentic": {
+    paperUrl: null,
+    codeUrl: "https://github.com/markschroedr/pd-memory",
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+  },
+  "pd-memory/combined": {
+    paperUrl: null,
+    codeUrl: "https://github.com/markschroedr/pd-memory",
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+  },
 };
 
 const rows: LeaderboardRow[] = [
-  { rank: 1, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
-  { rank: 2, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
-  { rank: 3, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
-  { rank: 3, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
-  { rank: 3, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
-  { rank: 6, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
-  { rank: 7, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
-  { rank: 8, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
-  { rank: 9, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 9, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 9, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
-  { rank: 12, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
-  { rank: 13, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
-  { rank: 13, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
-  { rank: 15, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
+  { rank: 1, system: "pd-memory/combined", embedding: "pplx-embed-v1-0.6b", naive: 93.6, recall: 84.8, application: 70.4, family: "memory" },
+  { rank: 2, system: "pd-memory/agentic", embedding: "pplx-embed-v1-0.6b", naive: 87.2, recall: 80.8, application: 69.6, family: "memory" },
+  { rank: 3, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
+  { rank: 4, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
+  { rank: 5, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
+  { rank: 5, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
+  { rank: 5, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
+  { rank: 8, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
+  { rank: 9, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
+  { rank: 10, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
+  { rank: 11, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 11, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 11, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
+  { rank: 14, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
+  { rank: 15, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
+  { rank: 15, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
+  { rank: 17, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
 ];
 
 const formatScore = (value: number) => `${value.toFixed(1)}%`;
@@ -104,12 +120,20 @@ function EvidenceBadges({ system }: { system: string }) {
   const item = evidence[system];
   return (
     <div className="evidence-badges" aria-label={`${system} publication and verification status`}>
-      <a className="evidence-badge evidence-yes" href={item.paperUrl} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">✓</span> Paper
-      </a>
-      <a className="evidence-badge evidence-yes" href={item.codeUrl} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">✓</span> Code
-      </a>
+      {item.paperUrl ? (
+        <a className="evidence-badge evidence-yes" href={item.paperUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">✓</span> Paper
+        </a>
+      ) : (
+        <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Paper not listed</span>
+      )}
+      {item.codeUrl ? (
+        <a className="evidence-badge evidence-yes" href={item.codeUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">✓</span> Code
+        </a>
+      ) : (
+        <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Code unavailable</span>
+      )}
       {item.acceptedVenue && item.acceptedUrl ? (
         <a className="evidence-badge evidence-yes" href={item.acceptedUrl} target="_blank" rel="noreferrer">
           <span aria-hidden="true">✓</span> {item.acceptedVenue}
@@ -163,8 +187,8 @@ export default function Leaderboard() {
           <strong>GPT-5-mini</strong>
           <p>Every listed run uses GPT-5-mini to answer the same 125 English InMind tasks.</p>
           <div className="backbone-meta">
-            <div><span>Configurations</span><strong>16</strong></div>
-            <div><span>Query-time runs</span><strong>15</strong></div>
+            <div><span>Configurations</span><strong>18</strong></div>
+            <div><span>Query-time runs</span><strong>17</strong></div>
           </div>
         </aside>
       </section>
@@ -221,7 +245,7 @@ export default function Leaderboard() {
                   <td>{formatScore(row.recall)}</td>
                   <td className="application-cell">
                     <strong>{formatScore(row.application)}</strong>
-                    <span className="score-track" aria-hidden="true"><i style={{ width: `${(row.application / 16) * 100}%` }} /></span>
+                    <span className="score-track" aria-hidden="true"><i style={{ width: `${row.application}%` }} /></span>
                   </td>
                 </tr>
               ))}
@@ -249,10 +273,21 @@ export default function Leaderboard() {
 
         <p className="leaderboard-footnote">
           MiniLM denotes all-MiniLM-L6-v2 (384 dimensions); text-embedding-3-large uses 3,072 dimensions.
-          BM25 is lexical retrieval. Scores are percentages on the same 125-task evaluation set.
+          pd-memory uses Perplexity pplx-embed-v1-0.6b embeddings. BM25 is lexical retrieval.
+          Scores are percentages on the same 125-task evaluation set.
         </p>
 
         <div className="leaderboard-notices">
+          <article className="verification-notice">
+            <span className="notice-label">pd-memory verification</span>
+            <h3>Submitted answers were independently re-judged.</h3>
+            <p>
+              The InMind team re-judged the submitted contexts and answers with the official prompts, routing GPT-5-mini
+              through Zhizengzeng. Memory construction and answer generation were not rerun, so this cross-provider
+              check is not a protocol-identical rerun. These are the team-verified re-judging scores; differences from
+              the submitter&apos;s report may reflect LLM judge variability.
+            </p>
+          </article>
           <article className="verification-notice">
             <span className="notice-label">Verification policy</span>
             <h3>Unverified scores are reported, not guaranteed.</h3>
