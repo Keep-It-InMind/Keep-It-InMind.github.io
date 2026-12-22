@@ -59,6 +59,18 @@ test("server-renders the paper leaderboard without the persistent-state diagnost
   assert.match(normalizedHtml, /Naive RAG[\s\S]{0,80}\(text-embedding-3-large\)/);
   assert.match(normalizedHtml, /MemoryOS[\s\S]{0,80}\(text-embedding-3-large\)/);
   assert.match(normalizedHtml, /A-RAG[\s\S]{0,80}\(MiniLM\)/);
+  assert.match(normalizedHtml, /pd-memory\/combined[\s\S]{0,80}\(pplx-embed-v1-0\.6b\)/);
+  assert.match(normalizedHtml, /pd-memory\/agentic[\s\S]{0,80}\(pplx-embed-v1-0\.6b\)/);
+  assert.match(normalizedHtml, /ARM \(Almaia Tech\)[\s\S]{0,80}\(not disclosed\)/);
+  assert.match(normalizedHtml, /Team verified/);
+  assert.match(normalizedHtml, /99\.2%/);
+  assert.match(normalizedHtml, /96\.8%/);
+  assert.match(normalizedHtml, /87\.2%/);
+  assert.match(normalizedHtml, /A dash means the metric has not been evaluated/);
+  assert.match(normalizedHtml, /70\.4%/);
+  assert.match(normalizedHtml, /69\.6%/);
+  assert.match(normalizedHtml, /submitted contexts and answers/);
+  assert.match(normalizedHtml, /Memory construction and answer generation were not rerun/);
   assert.match(normalizedHtml, /16\.0%/);
   assert.match(normalizedHtml, /84\.0%/);
   assert.match(normalizedHtml, /NeurIPS 2025/);
