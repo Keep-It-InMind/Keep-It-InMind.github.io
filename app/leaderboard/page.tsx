@@ -14,8 +14,8 @@ type LeaderboardRow = {
   rank: number;
   system: string;
   embedding: string;
-  naive: number;
-  recall: number;
+  naive: number | null;
+  recall: number | null;
   application: number;
   family: "control" | "memory";
 };
@@ -26,6 +26,7 @@ type SystemEvidence = {
   acceptedVenue: string | null;
   acceptedUrl: string | null;
   verified: boolean;
+  verifiedLabel?: string;
 };
 
 const evidence: Record<string, SystemEvidence> = {
@@ -92,29 +93,38 @@ const evidence: Record<string, SystemEvidence> = {
     acceptedUrl: null,
     verified: true,
   },
+  "ARM (Almaia Tech)": {
+    paperUrl: null,
+    codeUrl: null,
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+    verifiedLabel: "Application verified",
+  },
 };
 
 const rows: LeaderboardRow[] = [
-  { rank: 1, system: "pd-memory/combined", embedding: "pplx-embed-v1-0.6b", naive: 93.6, recall: 84.8, application: 70.4, family: "memory" },
-  { rank: 2, system: "pd-memory/agentic", embedding: "pplx-embed-v1-0.6b", naive: 87.2, recall: 80.8, application: 69.6, family: "memory" },
-  { rank: 3, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
-  { rank: 4, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
-  { rank: 5, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
-  { rank: 5, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
-  { rank: 5, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
-  { rank: 8, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
-  { rank: 9, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
-  { rank: 10, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
-  { rank: 11, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 11, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 11, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
-  { rank: 14, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
-  { rank: 15, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
-  { rank: 15, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
-  { rank: 17, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
+  { rank: 1, system: "ARM (Almaia Tech)", embedding: "not disclosed", naive: null, recall: null, application: 87.2, family: "memory" },
+  { rank: 2, system: "pd-memory/combined", embedding: "pplx-embed-v1-0.6b", naive: 93.6, recall: 84.8, application: 70.4, family: "memory" },
+  { rank: 3, system: "pd-memory/agentic", embedding: "pplx-embed-v1-0.6b", naive: 87.2, recall: 80.8, application: 69.6, family: "memory" },
+  { rank: 4, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
+  { rank: 5, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
+  { rank: 6, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
+  { rank: 6, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
+  { rank: 6, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
+  { rank: 9, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
+  { rank: 10, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
+  { rank: 11, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
+  { rank: 12, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 12, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 12, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
+  { rank: 15, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
+  { rank: 16, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
+  { rank: 16, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
+  { rank: 18, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
 ];
 
-const formatScore = (value: number) => `${value.toFixed(1)}%`;
+const formatScore = (value: number | null) => value === null ? "—" : `${value.toFixed(1)}%`;
 
 function EvidenceBadges({ system }: { system: string }) {
   const item = evidence[system];
@@ -144,7 +154,7 @@ function EvidenceBadges({ system }: { system: string }) {
         </span>
       )}
       <span className={`evidence-badge ${item.verified ? "evidence-verified" : "evidence-no"}`}>
-        <span aria-hidden="true">{item.verified ? "✓" : "×"}</span> Team verified
+        <span aria-hidden="true">{item.verified ? "✓" : "×"}</span> {item.verifiedLabel ?? "Team verified"}
       </span>
     </div>
   );
@@ -187,8 +197,8 @@ export default function Leaderboard() {
           <strong>GPT-5-mini</strong>
           <p>Every listed run uses GPT-5-mini to answer the same 125 English InMind tasks.</p>
           <div className="backbone-meta">
-            <div><span>Configurations</span><strong>18</strong></div>
-            <div><span>Query-time runs</span><strong>17</strong></div>
+            <div><span>Configurations</span><strong>19</strong></div>
+            <div><span>Query-time runs</span><strong>18</strong></div>
           </div>
         </aside>
       </section>
@@ -274,7 +284,8 @@ export default function Leaderboard() {
         <p className="leaderboard-footnote">
           MiniLM denotes all-MiniLM-L6-v2 (384 dimensions); text-embedding-3-large uses 3,072 dimensions.
           pd-memory uses Perplexity pplx-embed-v1-0.6b embeddings. BM25 is lexical retrieval.
-          Scores are percentages on the same 125-task evaluation set.
+          Scores are percentages on the same 125-task evaluation set. A dash means the metric has not been evaluated.
+          For ARM (Almaia Tech), only Application was team-verified using the submitted contexts.
         </p>
 
         <div className="leaderboard-notices">
