@@ -17,18 +17,25 @@ type LeaderboardRow = {
   naive: number;
   recall: number;
   application: number;
-  family: "control" | "memory";
+  family: "control" | "memory" | "submission";
 };
 
 type SystemEvidence = {
-  paperUrl: string;
-  codeUrl: string;
+  paperUrl: string | null;
+  codeUrl: string | null;
   acceptedVenue: string | null;
   acceptedUrl: string | null;
   verified: boolean;
 };
 
 const evidence: Record<string, SystemEvidence> = {
+  "ARM (Almaia Tech)": {
+    paperUrl: null,
+    codeUrl: null,
+    acceptedVenue: null,
+    acceptedUrl: null,
+    verified: true,
+  },
   "Naive RAG": {
     paperUrl: "https://papers.neurips.cc/paper_files/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html",
     codeUrl: "https://github.com/huggingface/transformers-research-projects/tree/main/rag",
@@ -81,21 +88,22 @@ const evidence: Record<string, SystemEvidence> = {
 };
 
 const rows: LeaderboardRow[] = [
-  { rank: 1, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
-  { rank: 2, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
-  { rank: 3, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
-  { rank: 3, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
-  { rank: 3, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
-  { rank: 6, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
-  { rank: 7, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
-  { rank: 8, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
-  { rank: 9, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 9, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
-  { rank: 9, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
-  { rank: 12, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
-  { rank: 13, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
-  { rank: 13, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
-  { rank: 15, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
+  { rank: 1, system: "ARM (Almaia Tech)", embedding: "not disclosed", naive: 99.2, recall: 96.8, application: 87.2, family: "submission" },
+  { rank: 2, system: "Naive RAG", embedding: "text-embedding-3-large", naive: 97.6, recall: 6.4, application: 16.0, family: "control" },
+  { rank: 3, system: "MemoryOS", embedding: "text-embedding-3-large", naive: 96.8, recall: 7.2, application: 14.4, family: "memory" },
+  { rank: 4, system: "Naive RAG", embedding: "MiniLM", naive: 92.0, recall: 0.8, application: 9.6, family: "control" },
+  { rank: 4, system: "Naive RAG", embedding: "BM25", naive: 53.6, recall: 3.2, application: 9.6, family: "control" },
+  { rank: 4, system: "A-Mem", embedding: "text-embedding-3-large", naive: 100.0, recall: 12.0, application: 9.6, family: "memory" },
+  { rank: 7, system: "HippoRAG 2", embedding: "MiniLM", naive: 93.6, recall: 0.8, application: 8.8, family: "memory" },
+  { rank: 8, system: "MemoryOS", embedding: "MiniLM", naive: 87.2, recall: 2.4, application: 8.0, family: "memory" },
+  { rank: 9, system: "A-RAG", embedding: "text-embedding-3-large", naive: 93.6, recall: 11.2, application: 7.2, family: "memory" },
+  { rank: 10, system: "xMemory", embedding: "text-embedding-3-large", naive: 91.2, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 10, system: "Mem0", embedding: "text-embedding-3-large", naive: 76.8, recall: 6.4, application: 6.4, family: "memory" },
+  { rank: 10, system: "A-Mem", embedding: "MiniLM", naive: 99.2, recall: 2.4, application: 6.4, family: "memory" },
+  { rank: 13, system: "HippoRAG 2", embedding: "text-embedding-3-large", naive: 96.0, recall: 2.4, application: 5.6, family: "memory" },
+  { rank: 14, system: "A-RAG", embedding: "MiniLM", naive: 97.6, recall: 5.6, application: 4.8, family: "memory" },
+  { rank: 14, system: "xMemory", embedding: "MiniLM", naive: 84.8, recall: 3.2, application: 4.8, family: "memory" },
+  { rank: 16, system: "Mem0", embedding: "MiniLM", naive: 76.0, recall: 2.4, application: 3.2, family: "memory" },
 ];
 
 const formatScore = (value: number) => `${value.toFixed(1)}%`;
@@ -104,12 +112,16 @@ function EvidenceBadges({ system }: { system: string }) {
   const item = evidence[system];
   return (
     <div className="evidence-badges" aria-label={`${system} publication and verification status`}>
-      <a className="evidence-badge evidence-yes" href={item.paperUrl} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">✓</span> Paper
-      </a>
-      <a className="evidence-badge evidence-yes" href={item.codeUrl} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">✓</span> Code
-      </a>
+      {item.paperUrl ? (
+        <a className="evidence-badge evidence-yes" href={item.paperUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">✓</span> Paper
+        </a>
+      ) : <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Paper</span>}
+      {item.codeUrl ? (
+        <a className="evidence-badge evidence-yes" href={item.codeUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">✓</span> Code
+        </a>
+      ) : <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Code</span>}
       {item.acceptedVenue && item.acceptedUrl ? (
         <a className="evidence-badge evidence-yes" href={item.acceptedUrl} target="_blank" rel="noreferrer">
           <span aria-hidden="true">✓</span> {item.acceptedVenue}
@@ -153,18 +165,18 @@ export default function Leaderboard() {
           <p className="eyebrow"><span /> Paper results · 125 tasks</p>
           <h1>InMind<br /><em>Leaderboard.</em></h1>
           <p>
-            A single view of every backbone and query-time memory configuration reported in the paper&apos;s
-            main results table. Rankings use end-to-end <strong>Application</strong> accuracy.
+            A single view of paper configurations and verified submissions. Rankings use end-to-end
+            <strong> Application</strong> accuracy.
           </p>
         </div>
 
         <aside className="backbone-card" aria-label="Shared evaluation backbone">
           <span className="backbone-label">Shared answer backbone</span>
           <strong>GPT-5-mini</strong>
-          <p>Every listed run uses GPT-5-mini to answer the same 125 English InMind tasks.</p>
+          <p>The paper configurations use GPT-5-mini to answer the same 125 English InMind tasks.</p>
           <div className="backbone-meta">
-            <div><span>Configurations</span><strong>16</strong></div>
-            <div><span>Query-time runs</span><strong>15</strong></div>
+            <div><span>Configurations</span><strong>17</strong></div>
+            <div><span>Query-time runs</span><strong>16</strong></div>
           </div>
         </aside>
       </section>
@@ -214,14 +226,14 @@ export default function Leaderboard() {
                   <td className="leader-rank">{row.rank === 1 ? <span>01</span> : String(row.rank).padStart(2, "0")}</td>
                   <th scope="row">
                     <span className="system-name">{row.system} <em>({row.embedding})</em></span>
-                    <small>{row.family === "memory" ? "Memory system" : "Retrieval control"}</small>
+                    <small>{row.family === "submission" ? "Verified submission" : row.family === "memory" ? "Memory system" : "Retrieval control"}</small>
                     <EvidenceBadges system={row.system} />
                   </th>
                   <td>{formatScore(row.naive)}</td>
                   <td>{formatScore(row.recall)}</td>
                   <td className="application-cell">
                     <strong>{formatScore(row.application)}</strong>
-                    <span className="score-track" aria-hidden="true"><i style={{ width: `${(row.application / 16) * 100}%` }} /></span>
+                    <span className="score-track" aria-hidden="true"><i style={{ width: `${Math.min((row.application / 16) * 100, 100)}%` }} /></span>
                   </td>
                 </tr>
               ))}
