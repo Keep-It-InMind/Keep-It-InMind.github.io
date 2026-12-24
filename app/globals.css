@@ -430,6 +430,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .leader-rank { width: 72px; color: #8c97a4; font-family: var(--serif); font-size: 17px; text-align: left !important; }
 .leader-rank span { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: var(--navy); }
 .system-name { display: block; font-size: 15px; font-weight: 780; }
+.system-name a { color: inherit; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+.system-name a:hover { color: var(--blue); }
 .system-name em { color: var(--blue); font-style: normal; font-weight: 650; }
 .leaderboard-table tbody th small { display: block; margin-top: 6px; color: #8b96a2; font-size: 9px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
 .evidence-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }

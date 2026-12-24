@@ -146,11 +146,6 @@ function EvidenceBadges({ system }: { system: string }) {
       ) : (
         <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Code unavailable</span>
       )}
-      {item.websiteUrl && (
-        <a className="evidence-badge evidence-yes" href={item.websiteUrl} target="_blank" rel="noreferrer">
-          <span aria-hidden="true">↗</span> Website
-        </a>
-      )}
       {item.acceptedVenue && item.acceptedUrl ? (
         <a className="evidence-badge evidence-yes" href={item.acceptedUrl} target="_blank" rel="noreferrer">
           <span aria-hidden="true">✓</span> {item.acceptedVenue}
@@ -254,7 +249,11 @@ export default function Leaderboard() {
                 <tr key={`${row.system}-${row.embedding}`} className={row.rank === 1 ? "leader-row-best" : undefined}>
                   <td className="leader-rank">{row.rank === 1 ? <span>01</span> : String(row.rank).padStart(2, "0")}</td>
                   <th scope="row">
-                    <span className="system-name">{row.system} <em>({row.embedding})</em></span>
+                    <span className="system-name">
+                      {evidence[row.system].websiteUrl ? (
+                        <a href={evidence[row.system].websiteUrl!} target="_blank" rel="noreferrer">{row.system}</a>
+                      ) : row.system} <em>({row.embedding})</em>
+                    </span>
                     <small>{row.family === "submission" ? "Verified submission" : row.family === "memory" ? "Memory system" : "Retrieval control"}</small>
                     <EvidenceBadges system={row.system} />
                   </th>
