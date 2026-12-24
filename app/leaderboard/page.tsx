@@ -23,6 +23,7 @@ type LeaderboardRow = {
 type SystemEvidence = {
   paperUrl: string | null;
   codeUrl: string | null;
+  websiteUrl?: string | null;
   acceptedVenue: string | null;
   acceptedUrl: string | null;
   verified: boolean;
@@ -96,6 +97,7 @@ const evidence: Record<string, SystemEvidence> = {
   "ARM (Almaia Tech)": {
     paperUrl: null,
     codeUrl: null,
+    websiteUrl: "https://almaia.tech",
     acceptedVenue: null,
     acceptedUrl: null,
     verified: true,
@@ -143,6 +145,11 @@ function EvidenceBadges({ system }: { system: string }) {
         </a>
       ) : (
         <span className="evidence-badge evidence-no"><span aria-hidden="true">×</span> Code unavailable</span>
+      )}
+      {item.websiteUrl && (
+        <a className="evidence-badge evidence-yes" href={item.websiteUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">↗</span> Website
+        </a>
       )}
       {item.acceptedVenue && item.acceptedUrl ? (
         <a className="evidence-badge evidence-yes" href={item.acceptedUrl} target="_blank" rel="noreferrer">

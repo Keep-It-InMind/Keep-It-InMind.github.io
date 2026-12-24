@@ -62,6 +62,7 @@ test("server-renders the paper leaderboard without the persistent-state diagnost
   assert.match(normalizedHtml, /pd-memory\/combined[\s\S]{0,80}\(pplx-embed-v1-0\.6b\)/);
   assert.match(normalizedHtml, /pd-memory\/agentic[\s\S]{0,80}\(pplx-embed-v1-0\.6b\)/);
   assert.match(normalizedHtml, /ARM \(Almaia Tech\)[\s\S]{0,80}\(not disclosed\)/);
+  assert.match(normalizedHtml, /href="https:\/\/almaia\.tech"[^>]*>[^<]*<span[^>]*>↗<\/span> Website/);
   assert.match(normalizedHtml, /Team verified/);
   assert.match(normalizedHtml, /99\.2%/);
   assert.match(normalizedHtml, /96\.8%/);
